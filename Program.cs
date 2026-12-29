@@ -27,15 +27,41 @@ class Program
             }
         }
 
+        long[] dp = new long[n+1];
+        int[] sorok = new int[n+1];
 
-        int legszebb = int.MaxValue;
-        int sorokszama = new int();
-        for (int i = 0; i < n; i++)
+        for (int i = 1; i <=n; i++)
         {
-            int sum = new int();
+            dp[i] = long.MaxValue;
+            sorok[i] = int.MaxValue;
+            
+            int sorHossz = 0;
+            
+            for (int j = i; j >=1; j--)
+            {
+                sorHossz += BemenetKetto[j-1];
 
-            if (legszebb >= (l - BemenetKetto.Sum()) * (l - BemenetKetto.Sum())) ;
+                int maradek = l - sorHossz;
+                int csunyasag = maradek * maradek;
+
+                long ujCsunyasag = dp[j - 1] + csunyasag;
+                int ujSorok = sorok[j - 1] + 1;
+
+                if (ujCsunyasag < dp[i] || (ujCsunyasag == dp[i] && ujSorok < sorok[i]))
+                {
+                    dp[i] = ujCsunyasag;
+                    sorok[i] = ujSorok;
+                    
+                }
+
+                if (sorHossz >= l)
+                {
+                    break;
+                }
+                
+            }
         }
         
+        Console.WriteLine($"{dp[n]} {sorok[n]}");
     }
 }
